@@ -1,0 +1,51 @@
+
+/* ATTENDANCE BUTTONS */
+
+.attendance-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.student-table .attendance-actions .attendance-status-btn {
+  width: auto;
+  min-width: 85px;
+  height: 38px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #ffffff;
+}
+
+/* PRESENT BUTTON */
+
+.student-table .attendance-actions .present-btn {
+  color: #168653;
+  background: #ffffff;
+  border: 1px solid #168653;
+}
+
+.student-table .attendance-actions .present-btn:hover,
+.student-table .attendance-actions .present-btn.selected {
+  background: #168653;
+  color: #ffffff;
+}
+
+/* ABSENT BUTTON */
+
+.student-table .attendance-actions .absent-btn {
+  color: #df4b4b;
+  background: #ffffff;
+  border: 1px solid #df4b4b;
+}
+
+.student-table .attendance-actions .absent-btn:hover,
+.student-table .attendance-actions .absent-btn.selected {
+  background: #df4b4b;
+  color: #ffffff;
+}

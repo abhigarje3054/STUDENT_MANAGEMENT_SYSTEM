@@ -1,0 +1,251 @@
+
+
+.course-page {
+  padding: 28px;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+.course-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.course-header h1 {
+  font-size: 27px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.course-header p {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+.course-add-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.course-add-btn:hover {
+  background: #1d4ed8;
+}
+
+.course-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.course-stat-card {
+  background: white;
+  padding: 23px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.course-stat-card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.course-stat-card h2 {
+  font-size: 25px;
+  margin: 12px 0 0;
+  color: #0f172a;
+}
+
+.course-form-card,
+.course-table-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  padding: 23px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.course-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.course-form-header h2,
+.course-table-card h2 {
+  font-size: 18px;
+  margin: 0 0 18px;
+}
+
+.course-form-header h2 {
+  margin: 0;
+}
+
+.course-form-header button {
+  border: none;
+  background: #f1f5f9;
+  color: #475569;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.course-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.course-form-grid input,
+.course-toolbar input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.course-form-grid input:focus,
+.course-toolbar input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.course-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.course-form-actions button {
+  padding: 11px 19px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.course-form-actions button:first-child {
+  background: #2563eb;
+  color: white;
+}
+
+.course-form-actions button:last-child {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.course-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.course-toolbar {
+  margin-bottom: 18px;
+  max-width: 400px;
+}
+
+.course-table-card h2 {
+  margin-bottom: 20px;
+}
+
+.course-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.course-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 650px;
+}
+
+.course-table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.course-table td {
+  padding: 16px 15px;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+}
+
+.course-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.course-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.course-actions button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.course-actions button:first-child {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.course-actions button:last-child {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.course-empty {
+  text-align: center;
+  padding: 35px !important;
+  color: #94a3b8 !important;
+}
+
+@media (max-width: 768px) {
+  .course-page {
+    padding: 16px;
+  }
+
+  .course-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .course-stats,
+  .course-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-add-btn {
+    width: 100%;
+  }
+}
