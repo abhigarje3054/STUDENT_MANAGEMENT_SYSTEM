@@ -146,6 +146,7 @@ app.post("/students", upload.single("photo"), async (req, res) => {
             id: result.insertId,
             photo
         });
+
     } catch (error) {
         if (req.file && fs.existsSync(req.file.path)) {
             fs.unlinkSync(req.file.path);
@@ -212,18 +213,15 @@ app.put("/students/:id", upload.single("photo"), async (req, res) => {
             ]
         );
 
-        if (req.file && oldPhoto) {
-            const oldPhotoPath = path.join(__dirname, oldPhoto);
-
-            if (fs.existsSync(oldPhotoPath)) {
-                fs.unlinkSync(oldPhotoPath);
-            }
-        }
+        // IMPORTANT:
+        // Do not delete old photos automatically.
+        // Demo photos and shared photos must remain safe.
 
         res.json({
             message: "Student updated successfully",
             photo
         });
+
     } catch (error) {
         if (req.file && fs.existsSync(req.file.path)) {
             fs.unlinkSync(req.file.path);
@@ -241,7 +239,7 @@ app.delete("/students/:id", async (req, res) => {
         const { id } = req.params;
 
         const [students] = await db.query(
-            "SELECT photo FROM students WHERE id = ?",
+            "SELECT id FROM students WHERE id = ?",
             [id]
         );
 
@@ -251,24 +249,19 @@ app.delete("/students/:id", async (req, res) => {
             });
         }
 
-        const photo = students[0].photo;
+        // Delete only the student database record.
+        // Never automatically delete the photo file.
+        // This protects demo photos and shared photos.
 
         await db.query(
             "DELETE FROM students WHERE id = ?",
             [id]
         );
 
-        if (photo) {
-            const photoPath = path.join(__dirname, photo);
-
-            if (fs.existsSync(photoPath)) {
-                fs.unlinkSync(photoPath);
-            }
-        }
-
         res.json({
             message: "Student deleted successfully"
         });
+
     } catch (error) {
         console.error("Delete student error:", error);
         res.status(500).json({ message: error.message });
@@ -309,6 +302,7 @@ app.get("/attendance", async (req, res) => {
         );
 
         res.status(200).json(rows);
+
     } catch (error) {
         console.error("Attendance fetch error:", error);
         res.status(500).json({ message: error.message });
@@ -348,6 +342,7 @@ app.post("/attendance", async (req, res) => {
         res.status(200).json({
             message: "Attendance saved successfully"
         });
+
     } catch (error) {
         console.error("Attendance save error:", error);
         res.status(500).json({ message: error.message });
@@ -367,6 +362,7 @@ app.get("/teachers", async (req, res) => {
         );
 
         res.status(200).json(teachers);
+
     } catch (error) {
         console.error("Get teachers error:", error);
         res.status(500).json({ message: error.message });
@@ -395,6 +391,7 @@ app.post("/teachers", async (req, res) => {
             message: "Teacher added successfully",
             id: result.insertId
         });
+
     } catch (error) {
         console.error("Add teacher error:", error);
 
@@ -442,6 +439,7 @@ app.put("/teachers/:id", async (req, res) => {
         res.json({
             message: "Teacher updated successfully"
         });
+
     } catch (error) {
         console.error("Update teacher error:", error);
 
@@ -480,6 +478,7 @@ app.delete("/teachers/:id", async (req, res) => {
         res.json({
             message: "Teacher deleted successfully"
         });
+
     } catch (error) {
         console.error("Delete teacher error:", error);
         res.status(500).json({ message: error.message });
@@ -499,6 +498,7 @@ app.get("/courses", async (req, res) => {
         );
 
         res.status(200).json(courses);
+
     } catch (error) {
         console.error("Get courses error:", error);
         res.status(500).json({ message: error.message });
@@ -539,6 +539,7 @@ app.post("/courses", async (req, res) => {
             message: "Course added successfully",
             id: result.insertId
         });
+
     } catch (error) {
         console.error("Add course error:", error);
 
@@ -593,6 +594,7 @@ app.put("/courses/:id", async (req, res) => {
         res.json({
             message: "Course updated successfully"
         });
+
     } catch (error) {
         console.error("Update course error:", error);
 
@@ -626,6 +628,7 @@ app.delete("/courses/:id", async (req, res) => {
         res.json({
             message: "Course deleted successfully"
         });
+
     } catch (error) {
         console.error("Delete course error:", error);
         res.status(500).json({ message: error.message });
@@ -684,6 +687,7 @@ app.get("/settings", async (req, res) => {
         }
 
         res.status(200).json(rows[0]);
+
     } catch (error) {
         console.error("Get settings error:", error);
         res.status(500).json({ message: error.message });
@@ -709,19 +713,16 @@ app.put("/settings", async (req, res) => {
             theme
         } = req.body;
 
-        // Validate selected theme
         if (theme && !AVAILABLE_THEMES.includes(theme)) {
             return res.status(400).json({
                 message: "Invalid theme selected"
             });
         }
 
-        // Find existing settings row
         let [rows] = await db.query(
             "SELECT id FROM settings ORDER BY id ASC LIMIT 1"
         );
 
-        // Create default row if not available
         if (rows.length === 0) {
             await db.query(
                 "INSERT INTO settings (profile_role, theme) VALUES (?, ?)",
@@ -776,6 +777,7 @@ app.put("/settings", async (req, res) => {
             message: "Settings updated successfully",
             settings: updatedSettings[0]
         });
+
     } catch (error) {
         console.error("Update settings error:", error);
         res.status(500).json({ message: error.message });
