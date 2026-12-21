@@ -28,8 +28,8 @@ import {
 
 import "./App.css";
 
-const API_URL = "http://localhost:5000/students";
-const SERVER_URL = "http://localhost:5000";
+const SERVER_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = `${SERVER_URL}/students`;
 const STUDENTS_PER_PAGE = 5;
 
 function App() {

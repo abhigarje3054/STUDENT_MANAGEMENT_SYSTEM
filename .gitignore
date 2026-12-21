@@ -4,3 +4,18 @@ uploads/*
 
 # Backend student photos
 /backend/uploads/
+# Environment variables
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Database backups
+*.sql
+

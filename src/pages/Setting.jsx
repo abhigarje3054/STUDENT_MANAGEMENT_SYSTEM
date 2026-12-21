@@ -12,7 +12,7 @@ import {
   Check
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/settings";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/settings`;
 
 const themes = [
   { id: "light", name: "Light", description: "Clean and bright appearance", color: "#64748b", background: "#f8fafc" },
