@@ -1,9 +1,8 @@
 
-
 import React, { useEffect, useState } from "react";
 import "./Courses.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = "https://student-management-backend-b9yc.onrender.com";
 
 function Course() {
   const [courses, setCourses] = useState([]);
@@ -24,10 +23,13 @@ function Course() {
       const response = await fetch(`${API_URL}/courses`);
       const data = await response.json();
 
-      if (!response.ok) throw new Error(data.message || "Failed to fetch courses");
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to fetch courses");
+      }
 
       setCourses(data);
     } catch (error) {
+      console.error("Fetch courses error:", error);
       alert(error.message);
     }
   };
@@ -37,7 +39,10 @@ function Course() {
   }, []);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
   };
 
   const resetForm = () => {
@@ -62,7 +67,9 @@ function Course() {
 
       const response = await fetch(url, {
         method: editId ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
           ...formData,
           fees: Number(formData.fees)
@@ -71,12 +78,16 @@ function Course() {
 
       const data = await response.json();
 
-      if (!response.ok) throw new Error(data.message || "Something went wrong");
+      if (!response.ok) {
+        throw new Error(data.message || "Something went wrong");
+      }
 
-      alert(data.message);
+      alert(data.message || "Course saved successfully");
       resetForm();
-      fetchCourses();
+      await fetchCourses();
+
     } catch (error) {
+      console.error("Save course error:", error);
       alert(error.message);
     } finally {
       setLoading(false);
@@ -96,7 +107,9 @@ function Course() {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this course?")) return;
+    if (!window.confirm("Are you sure you want to delete this course?")) {
+      return;
+    }
 
     try {
       const response = await fetch(`${API_URL}/courses/${id}`, {
@@ -105,11 +118,15 @@ function Course() {
 
       const data = await response.json();
 
-      if (!response.ok) throw new Error(data.message || "Delete failed");
+      if (!response.ok) {
+        throw new Error(data.message || "Delete failed");
+      }
 
-      alert(data.message);
-      fetchCourses();
+      alert(data.message || "Course deleted successfully");
+      await fetchCourses();
+
     } catch (error) {
+      console.error("Delete course error:", error);
       alert(error.message);
     }
   };
@@ -127,6 +144,7 @@ function Course() {
 
   return (
     <div className="course-page">
+
       <div className="course-header">
         <div>
           <h1>Course Management</h1>
@@ -165,6 +183,7 @@ function Course() {
 
           <form onSubmit={handleSubmit}>
             <div className="course-form-grid">
+
               <input
                 name="course_name"
                 placeholder="Course Name"
@@ -199,11 +218,16 @@ function Course() {
                 onChange={handleChange}
                 required
               />
+
             </div>
 
             <div className="course-form-actions">
               <button type="submit" disabled={loading}>
-                {loading ? "Saving..." : editId ? "Update Course" : "Save Course"}
+                {loading
+                  ? "Saving..."
+                  : editId
+                    ? "Update Course"
+                    : "Save Course"}
               </button>
 
               <button type="button" onClick={resetForm}>
@@ -228,6 +252,7 @@ function Course() {
 
         <div className="course-table-wrapper">
           <table className="course-table">
+
             <thead>
               <tr>
                 <th>ID</th>
@@ -247,11 +272,19 @@ function Course() {
                     <td>{course.course_name}</td>
                     <td>{course.course_code}</td>
                     <td>{course.duration}</td>
-                    <td>₹{Number(course.fees).toLocaleString("en-IN")}</td>
+                    <td>
+                      ₹{Number(course.fees).toLocaleString("en-IN")}
+                    </td>
+
                     <td>
                       <div className="course-actions">
-                        <button onClick={() => handleEdit(course)}>Edit</button>
-                        <button onClick={() => handleDelete(course.id)}>Delete</button>
+                        <button onClick={() => handleEdit(course)}>
+                          Edit
+                        </button>
+
+                        <button onClick={() => handleDelete(course.id)}>
+                          Delete
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -264,9 +297,11 @@ function Course() {
                 </tr>
               )}
             </tbody>
+
           </table>
         </div>
       </div>
+
     </div>
   );
 }
