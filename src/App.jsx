@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 
 import Dashboard from "./pages/dashboard";
@@ -28,7 +27,8 @@ import {
 
 import "./App.css";
 
-const SERVER_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+// RENDER BACKEND URL
+const SERVER_URL = "https://student-management-backend-b9yc.onrender.com";
 const API_URL = `${SERVER_URL}/students`;
 const STUDENTS_PER_PAGE = 5;
 
