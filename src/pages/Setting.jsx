@@ -12,7 +12,8 @@ import {
   Check
 } from "lucide-react";
 
-const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/settings`;
+// Production Backend URL
+const API_URL = "https://student-management-backend-b9yc.onrender.com/settings";
 
 const themes = [
   { id: "light", name: "Light", description: "Clean and bright appearance", color: "#64748b", background: "#f8fafc" },
@@ -116,6 +117,7 @@ function Settings({ theme, onThemeChange }) {
     setError("");
   };
 
+  // PROFILE INPUT CHANGE
   const handleProfileChange = (e) => {
     setProfile((prev) => ({
       ...prev,
@@ -123,6 +125,7 @@ function Settings({ theme, onThemeChange }) {
     }));
   };
 
+  // INSTITUTE INPUT CHANGE
   const handleInstituteChange = (e) => {
     setInstitute((prev) => ({
       ...prev,
@@ -246,6 +249,7 @@ function Settings({ theme, onThemeChange }) {
             </p>
           )}
 
+          {/* PROFILE SETTINGS */}
           {activeTab === "profile" && (
             <form onSubmit={handleSave}>
               <div className="settings-heading">
@@ -259,17 +263,33 @@ function Settings({ theme, onThemeChange }) {
               <div className="settings-form-grid">
                 <div className="settings-field">
                   <label>Full Name</label>
-                  <input name="name" value={profile.name} onChange={handleProfileChange} placeholder="Enter your name" />
+                  <input
+                    name="name"
+                    value={profile.name}
+                    onChange={handleProfileChange}
+                    placeholder="Enter your name"
+                  />
                 </div>
 
                 <div className="settings-field">
                   <label>Email Address</label>
-                  <input type="email" name="email" value={profile.email} onChange={handleProfileChange} placeholder="Enter email address" />
+                  <input
+                    type="email"
+                    name="email"
+                    value={profile.email}
+                    onChange={handleProfileChange}
+                    placeholder="Enter email address"
+                  />
                 </div>
 
                 <div className="settings-field">
                   <label>Phone Number</label>
-                  <input name="phone" value={profile.phone} onChange={handleProfileChange} placeholder="Enter phone number" />
+                  <input
+                    name="phone"
+                    value={profile.phone}
+                    onChange={handleProfileChange}
+                    placeholder="Enter phone number"
+                  />
                 </div>
 
                 <div className="settings-field">
@@ -278,13 +298,18 @@ function Settings({ theme, onThemeChange }) {
                 </div>
               </div>
 
-              <button className="settings-save-btn" type="submit" disabled={saving}>
+              <button
+                className="settings-save-btn"
+                type="submit"
+                disabled={saving}
+              >
                 <Save size={17} />
                 {saving ? "Saving..." : "Save Changes"}
               </button>
             </form>
           )}
 
+          {/* INSTITUTE DETAILS */}
           {activeTab === "institute" && (
             <form onSubmit={handleSave}>
               <div className="settings-heading">
@@ -298,32 +323,59 @@ function Settings({ theme, onThemeChange }) {
               <div className="settings-form-grid">
                 <div className="settings-field full-width">
                   <label>Institute Name</label>
-                  <input name="name" value={institute.name} onChange={handleInstituteChange} placeholder="Enter institute name" />
+                  <input
+                    name="name"
+                    value={institute.name}
+                    onChange={handleInstituteChange}
+                    placeholder="Enter institute name"
+                  />
                 </div>
 
                 <div className="settings-field">
                   <label>Email Address</label>
-                  <input type="email" name="email" value={institute.email} onChange={handleInstituteChange} placeholder="Institute email" />
+                  <input
+                    type="email"
+                    name="email"
+                    value={institute.email}
+                    onChange={handleInstituteChange}
+                    placeholder="Institute email"
+                  />
                 </div>
 
                 <div className="settings-field">
                   <label>Contact Number</label>
-                  <input name="phone" value={institute.phone} onChange={handleInstituteChange} placeholder="Institute contact number" />
+                  <input
+                    name="phone"
+                    value={institute.phone}
+                    onChange={handleInstituteChange}
+                    placeholder="Institute contact number"
+                  />
                 </div>
 
                 <div className="settings-field full-width">
                   <label>Address</label>
-                  <textarea name="address" value={institute.address} onChange={handleInstituteChange} placeholder="Enter institute address" rows="4" />
+                  <textarea
+                    name="address"
+                    value={institute.address}
+                    onChange={handleInstituteChange}
+                    placeholder="Enter institute address"
+                    rows="4"
+                  />
                 </div>
               </div>
 
-              <button className="settings-save-btn" type="submit" disabled={saving}>
+              <button
+                className="settings-save-btn"
+                type="submit"
+                disabled={saving}
+              >
                 <Save size={17} />
                 {saving ? "Saving..." : "Save Changes"}
               </button>
             </form>
           )}
 
+          {/* NOTIFICATIONS */}
           {activeTab === "notifications" && (
             <div>
               <div className="settings-heading">
@@ -358,13 +410,19 @@ function Settings({ theme, onThemeChange }) {
                 </div>
               ))}
 
-              <button className="settings-save-btn" type="button" onClick={handleSave} disabled={saving}>
+              <button
+                className="settings-save-btn"
+                type="button"
+                onClick={handleSave}
+                disabled={saving}
+              >
                 <Save size={17} />
                 {saving ? "Saving..." : "Save Changes"}
               </button>
             </div>
           )}
 
+          {/* APPEARANCE */}
           {activeTab === "appearance" && (
             <div>
               <div className="settings-heading">
@@ -430,13 +488,19 @@ function Settings({ theme, onThemeChange }) {
                 Click Save Changes to save your preference in MySQL.
               </p>
 
-              <button className="settings-save-btn" type="button" onClick={handleSave} disabled={saving}>
+              <button
+                className="settings-save-btn"
+                type="button"
+                onClick={handleSave}
+                disabled={saving}
+              >
                 <Save size={17} />
                 {saving ? "Saving..." : "Save Changes"}
               </button>
             </div>
           )}
 
+          {/* SECURITY */}
           {activeTab === "security" && (
             <div>
               <div className="settings-heading">
