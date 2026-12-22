@@ -15,7 +15,8 @@ import {
   Users
 } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+// Production Backend API
+const API_URL = "https://student-management-backend-b9yc.onrender.com";
 
 function Teacher() {
   const [teachers, setTeachers] = useState([]);
@@ -31,7 +32,7 @@ function Teacher() {
     subject: ""
   });
 
-  // GET TEACHERS FROM MYSQL
+  // GET TEACHERS
   const fetchTeachers = async () => {
     try {
       setLoading(true);
@@ -90,7 +91,7 @@ function Teacher() {
         throw new Error(data.message || "Unable to save teacher");
       }
 
-      alert(data.message);
+      alert(data.message || "Teacher saved successfully");
 
       setForm({
         name: "",
@@ -140,7 +141,7 @@ function Teacher() {
         throw new Error(data.message || "Unable to delete teacher");
       }
 
-      alert(data.message);
+      alert(data.message || "Teacher deleted successfully");
       fetchTeachers();
 
     } catch (error) {
